@@ -91,7 +91,7 @@ let exprs = [
       if( valueIsString ){
         value = value.substring( 1, value.length - 1 );
       } else {
-        value = parseFloat( value );
+        value = Number.parseFloat( value );
       }
 
       query.checks.push( {
@@ -125,7 +125,7 @@ let exprs = [
         type: Type.META_COMPARE,
         field: cleanMetaChars( meta ),
         operator: comparatorOp,
-        value: parseFloat( number )
+        value: Number.parseFloat( number )
       } );
     }
   },
