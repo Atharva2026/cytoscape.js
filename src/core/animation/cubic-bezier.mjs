@@ -42,7 +42,7 @@ function generateCubicBezier(mX1, mY1, mX2, mY2) {
 
   /* Arguments must be numbers. */
   for (let i = 0; i < 4; ++i) {
-    if (typeof arguments[i] !== "number" || isNaN(arguments[i]) || !isFinite(arguments[i])) {
+    if (typeof arguments[i] !== "number" || Number.isNaN(arguments[i]) || !Number.isFinite(arguments[i])) {
       return false;
     }
   }
