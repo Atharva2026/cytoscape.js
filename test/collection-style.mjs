@@ -972,7 +972,7 @@ describe('Collection style', function(){
       n1.animate({
         style: { width: 200 },
         complete: function(){
-          expect( parseFloat(n1.style().width) ).to.equal(200);
+          expect( Number.parseFloat(n1.style().width) ).to.equal(200);
           next();
         },
         duration: 100
@@ -985,7 +985,7 @@ describe('Collection style', function(){
       n1.animate({
         style: { width: 200 },
         step: function(){
-          var w = parseFloat(n1.style().width);
+          var w = Number.parseFloat(n1.style().width);
 
           expect(w).to.be.at.most(200);
           expect(w).to.be.at.least(20);
@@ -1006,8 +1006,8 @@ describe('Collection style', function(){
         c++;
 
         if( c === 2 ){
-          expect( parseFloat(n1.style().width) ).to.equal(200);
-          expect( parseFloat(n2.style().width) ).to.equal(200);
+          expect( Number.parseFloat(n1.style().width) ).to.equal(200);
+          expect( Number.parseFloat(n2.style().width) ).to.equal(200);
           next();
         }
       }
@@ -1024,7 +1024,7 @@ describe('Collection style', function(){
         style: { width: 200 },
         duration: 100
       }).play().promise().then(function(){
-        expect( parseFloat(n1.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(200);
         next();
       });
     });
@@ -1098,7 +1098,7 @@ describe('Collection style', function(){
         style: { width: 200 },
         duration: 100
       }).play().promise().then(function(){
-        expect( parseFloat(n1.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(200);
 
         done();
       });
@@ -1107,7 +1107,7 @@ describe('Collection style', function(){
         style: { width: 200 },
         duration: 100
       }).play().promise().then(function(){
-        expect( parseFloat(n2.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n2.style().width) ).to.equal(200);
 
         done();
       });
@@ -1136,7 +1136,7 @@ describe('Collection style', function(){
 
       return ani.play().promise().then(function(){
         expect( ani.progress() ).to.equal(1);
-        expect( parseFloat(n1.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(200);
 
         ani.rewind();
 
@@ -1154,7 +1154,7 @@ describe('Collection style', function(){
 
       return ani.play().promise().then(function(){
         expect( ani.progress() ).to.equal(1);
-        expect( parseFloat(n1.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(200);
 
         ani.rewind();
 
@@ -1163,7 +1163,7 @@ describe('Collection style', function(){
         return ani.play().promise();
       }).then(function(){
         expect( ani.progress() ).to.equal(1);
-        expect( parseFloat(n1.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(200);
       });
     });
 
@@ -1177,14 +1177,14 @@ describe('Collection style', function(){
 
       return ani.play().promise().then(function(){
         expect( ani.progress() ).to.equal(1);
-        expect( parseFloat(n1.style().width) ).to.equal(200);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(200);
 
         ani.reverse();
 
         return ani.play().promise();
       }).then(function(){
         expect( ani.progress() ).to.equal(1);
-        expect( parseFloat(n1.style().width) ).to.equal(100);
+        expect( Number.parseFloat(n1.style().width) ).to.equal(100);
       });
     });
 
@@ -1235,7 +1235,7 @@ describe('Collection style', function(){
       });
 
       return ani.progress(0.5).apply().promise('frame').then(function(){
-        expect( parseFloat(n1.style('width')) ).to.equal(150);
+        expect( Number.parseFloat(n1.style('width')) ).to.equal(150);
       });
 
     });
