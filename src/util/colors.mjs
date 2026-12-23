@@ -10,13 +10,13 @@ export const hex2tuple = hex => {
   let base = 16;
 
   if( shortHex ){
-    r = parseInt( hex[1] + hex[1], base );
-    g = parseInt( hex[2] + hex[2], base );
-    b = parseInt( hex[3] + hex[3], base );
+    r = Number.parseInt( hex[1] + hex[1], base );
+    g = Number.parseInt( hex[2] + hex[2], base );
+    b = Number.parseInt( hex[3] + hex[3], base );
   } else {
-    r = parseInt( hex[1] + hex[2], base );
-    g = parseInt( hex[3] + hex[4], base );
-    b = parseInt( hex[5] + hex[6], base );
+    r = Number.parseInt( hex[1] + hex[2], base );
+    g = Number.parseInt( hex[3] + hex[4], base );
+    b = Number.parseInt( hex[5] + hex[6], base );
   }
 
   return [ r, g, b ];
@@ -39,7 +39,7 @@ export const hsl2tuple = hsl => {
   if( m ){
 
     // get hue
-    h = parseInt( m[1] );
+    h = Number.parseInt( m[1] );
     if( h < 0 ){
       h = ( 360 - (-1 * h % 360) ) % 360;
     } else if( h > 360 ){
@@ -47,17 +47,17 @@ export const hsl2tuple = hsl => {
     }
     h /= 360; // normalise on [0, 1]
 
-    s = parseFloat( m[2] );
+    s = Number.parseFloat( m[2] );
     if( s < 0 || s > 100 ){ return; } // saturation is [0, 100]
     s = s / 100; // normalise on [0, 1]
 
-    l = parseFloat( m[3] );
+    l = Number.parseFloat( m[3] );
     if( l < 0 || l > 100 ){ return; } // lightness is [0, 100]
     l = l / 100; // normalise on [0, 1]
 
     a = m[4];
     if( a !== undefined ){
-      a = parseFloat( a );
+      a = Number.parseFloat( a );
 
       if( a < 0 || a > 1 ){ return; } // alpha is [0, 1]
     }
@@ -95,7 +95,7 @@ export const rgb2tuple = rgb => {
       if( channel[ channel.length - 1 ] === '%' ){
         isPct[ i ] = true;
       }
-      channel = parseFloat( channel );
+      channel = Number.parseFloat( channel );
 
       if( isPct[ i ] ){
         channel = channel / 100 * 255; // normalise to [0, 255]
@@ -112,7 +112,7 @@ export const rgb2tuple = rgb => {
 
     let alpha = m[4];
     if( alpha !== undefined ){
-      alpha = parseFloat( alpha );
+      alpha = Number.parseFloat( alpha );
 
       if( alpha < 0 || alpha > 1 ){ return; } // invalid alpha value
 
