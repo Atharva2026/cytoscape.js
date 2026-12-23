@@ -5,7 +5,7 @@ styfn.getEmSizeInPixels = function(){
   let px = this.containerCss( 'font-size' );
 
   if( px != null ){
-    return parseFloat( px );
+    return Number.parseFloat( px );
   } else {
     return 1; // for headless
   }
