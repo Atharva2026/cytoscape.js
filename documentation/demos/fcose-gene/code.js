@@ -140,7 +140,7 @@ Promise.all([
       $config.appendChild( $param );
 
       var update = _.throttle(function(){
-        opts.update(parseFloat($input.value));
+        opts.update(Number.parseFloat($input.value));
 
         layout.stop();
         layout = makeLayout({ animate: true });
