@@ -332,10 +332,10 @@ var createLayoutInfo = function( cy, layout, options ){
     tempNode.minX       = tempNode.positionX - tempNode.width  / 2;
     tempNode.maxY       = tempNode.positionY + tempNode.height / 2;
     tempNode.minY       = tempNode.positionY - tempNode.height / 2;
-    tempNode.padLeft    = parseFloat( n.style( 'padding' ) );
-    tempNode.padRight   = parseFloat( n.style( 'padding' ) );
-    tempNode.padTop     = parseFloat( n.style( 'padding' ) );
-    tempNode.padBottom  = parseFloat( n.style( 'padding' ) );
+    tempNode.padLeft    = Number.parseFloat( n.style( 'padding' ) );
+    tempNode.padRight   = Number.parseFloat( n.style( 'padding' ) );
+    tempNode.padTop     = Number.parseFloat( n.style( 'padding' ) );
+    tempNode.padBottom  = Number.parseFloat( n.style( 'padding' ) );
 
     // forces
     tempNode.nodeRepulsion = is.fn( options.nodeRepulsion ) ? options.nodeRepulsion(n) : options.nodeRepulsion;
