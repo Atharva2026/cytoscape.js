@@ -194,7 +194,7 @@ CRp.drawText = function( context, ele, prefix, applyRotation = true, useEleOpaci
   let orgTextX, orgTextY; // used for rotation
   let text = this.getLabelText( ele, prefix );
 
-  if( text != null && text !== '' && !isNaN( textX ) && !isNaN( textY ) ){
+  if( text != null && text !== '' && !Number.isNaN( Number( textX ) ) && !Number.isNaN( Number( textY ) ) ){
     this.setupTextStyle( context, ele, useEleOpacity );
 
     let pdash = prefix ? prefix + '-' : '';
