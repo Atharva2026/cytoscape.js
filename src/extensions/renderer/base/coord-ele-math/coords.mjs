@@ -28,7 +28,7 @@ BRp.findContainerClientCoords = function(){
   var container = this.container;
   var rect = container.getBoundingClientRect();
   var style = this.cy.window().getComputedStyle( container );
-  var styleValue = function( name ){ return parseFloat( style.getPropertyValue( name ) ); };
+  var styleValue = function( name ){ return Number.parseFloat( style.getPropertyValue( name ) ); };
 
   var padding = {
     left: styleValue('padding-left'),
