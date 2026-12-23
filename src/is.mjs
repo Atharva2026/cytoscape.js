@@ -33,7 +33,7 @@ export const object = obj =>
   obj != null && typeof obj === typeofobj;
 
 export const number = obj =>
-  obj != null && typeof obj === typeof 1 && !isNaN( obj );
+  obj != null && typeof obj === typeof 1 && !Number.isNaN( Number( obj ) );
 
 export const integer = obj =>
   number( obj ) && Math.floor( obj ) === obj;
