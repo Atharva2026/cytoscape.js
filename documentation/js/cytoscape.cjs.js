@@ -27264,7 +27264,7 @@ ETCp.getElement = function (ele, bb, pxRatio, lvl, reason) {
   var r = this.renderer;
   var zoom = r.cy.zoom();
   var lookup = this.lookup;
-  if (!bb || bb.w === 0 || bb.h === 0 || isNaN(bb.w) || isNaN(bb.h) || !ele.visible() || ele.removed()) {
+  if (!bb || bb.w === 0 || bb.h === 0 || Number.isNaN(Number(bb.w)) || Number.isNaN(Number(bb.h)) || !ele.visible() || ele.removed()) {
     return null;
   }
   if (!self.allowEdgeTxrCaching && ele.isEdge() || !self.allowParentTxrCaching && ele.isParent()) {
@@ -28455,7 +28455,7 @@ CRp$9.drawEdge = function (context, edge, shiftToOriginWithBb) {
   }
 
   // if bezier ctrl pts can not be calculated, then die
-  if (rs.badLine || rs.allpts == null || isNaN(rs.allpts[0])) {
+  if (rs.badLine || rs.allpts == null || Number.isNaN(Number(rs.allpts[0]))) {
     // isNaN in case edge is impossible and browser bugs (e.g. safari)
     return;
   }
@@ -28678,7 +28678,7 @@ CRp$9.drawArrowheads = function (context, edge, opacity) {
   }
 };
 CRp$9.drawArrowhead = function (context, edge, prefix, x, y, angle, opacity) {
-  if (isNaN(x) || x == null || isNaN(y) || y == null || isNaN(angle) || angle == null) {
+  if (Number.isNaN(Number(x)) || x == null || Number.isNaN(Number(y)) || y == null || Number.isNaN(Number(angle)) || angle == null) {
     return;
   }
   var self = this;
@@ -29084,7 +29084,7 @@ CRp$7.drawText = function (context, ele, prefix) {
   var textY = getPrefixedProperty(rscratch, 'labelY', prefix);
   var orgTextX, orgTextY; // used for rotation
   var text = this.getLabelText(ele, prefix);
-  if (text != null && text !== '' && !isNaN(textX) && !isNaN(textY)) {
+  if (text != null && text !== '' && !Number.isNaN(Number(textX)) && !Number.isNaN(Number(textY))) {
     this.setupTextStyle(context, ele, useEleOpacity);
     var pdash = prefix ? prefix + '-' : '';
     var textW = getPrefixedProperty(rscratch, 'labelWidth', prefix);
