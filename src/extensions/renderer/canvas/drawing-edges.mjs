@@ -13,7 +13,7 @@ CRp.drawEdge = function( context, edge, shiftToOriginWithBb, drawLabel = true, s
   if( shouldDrawOpacity && !edge.visible() ){ return; }
 
   // if bezier ctrl pts can not be calculated, then die
-  if( rs.badLine || rs.allpts == null || isNaN(rs.allpts[0]) ){ // isNaN in case edge is impossible and browser bugs (e.g. safari)
+  if( rs.badLine || rs.allpts == null || Number.isNaN(Number(rs.allpts[0])) ){ // isNaN in case edge is impossible and browser bugs (e.g. safari)
     return;
   }
 
@@ -336,7 +336,7 @@ CRp.drawArrowheads = function( context, edge, opacity ){
 };
 
 CRp.drawArrowhead = function( context, edge, prefix, x, y, angle, opacity ){
-  if( isNaN( x ) || x == null || isNaN( y ) || y == null || isNaN( angle ) || angle == null ){ return; }
+  if( Number.isNaN( Number( x ) ) || x == null || Number.isNaN( Number( y ) ) || y == null || Number.isNaN( Number( angle ) ) || angle == null ){ return; }
 
   let self = this;
   let arrowShape = edge.pstyle( prefix + '-arrow-shape' ).value;
