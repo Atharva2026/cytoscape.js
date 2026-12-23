@@ -73,7 +73,7 @@ describe('Math', function(){
         });
 
         it('removes only non-finite values when holes are excluded', function(){
-            const values = [3, Infinity, 1, NaN, 2, -Infinity];
+            const values = [3, Infinity, 1, Number.NaN, 2, -Infinity];
 
             expect( median( values, 0, values.length, false, true, false ) ).equals( 2 );
             expect( values ).to.deep.equal( [1, 2, 3] );
