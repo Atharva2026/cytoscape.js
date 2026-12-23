@@ -27,7 +27,7 @@ export const min = ( arr, begin = 0, end = arr.length ) => {
   for( let i = begin; i < end; i++ ){
     let val = arr[i];
 
-    if( isFinite(val) ){
+    if( Number.isFinite(Number(val)) ){
       min = Math.min( val, min );
     }
   }
@@ -41,7 +41,7 @@ export const max = ( arr, begin = 0, end = arr.length ) => {
   for( let i = begin; i < end; i++ ){
     let val = arr[i];
 
-    if( isFinite(val) ){
+    if( Number.isFinite(Number(val)) ){
       max = Math.max( val, max );
     }
   }
@@ -56,7 +56,7 @@ export const mean = ( arr, begin = 0, end = arr.length ) => {
   for( let i = begin; i < end; i++ ){
     let val = arr[i];
 
-    if( isFinite(val) ){
+    if( Number.isFinite(Number(val)) ){
       total += val;
       n++;
     }
@@ -80,7 +80,7 @@ export const median = ( arr, begin = 0, end = arr.length, copy = true, sort = tr
 
   let off = 0; // number of non-finite values retained at the start of the sorted array
   for( let i = arr.length - 1; i >= 0; i-- ){
-    if( !isFinite( arr[i] ) ){
+    if( !Number.isFinite( Number(arr[i]) ) ){
       if( includeHoles ){
         arr[i] = -Infinity;
         off++;
