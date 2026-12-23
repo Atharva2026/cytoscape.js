@@ -163,7 +163,7 @@ describe('Core initialisation', function(){
     });
 
     cy.ready(function(){
-      expect( parseInt( cy.nodes()[0].style('width') ) ).to.equal( 1000 );
+      expect( Number.parseInt( cy.nodes()[0].style('width') ) ).to.equal( 1000 );
 
       cy.destroy();
       done();
@@ -205,7 +205,7 @@ describe('Core initialisation', function(){
 
     cy.ready(function(){
       expect( cy.nodes().length ).to.equal( 1 );
-      expect( parseInt( cy.nodes()[0].style('width') ) ).to.equal( 1000 );
+      expect( Number.parseInt( cy.nodes()[0].style('width') ) ).to.equal( 1000 );
 
       cy.destroy();
       done();
