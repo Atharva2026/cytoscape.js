@@ -678,7 +678,7 @@ describe('Algorithms', function() {
       sim.forEach( function( vals ){
         var src = vals[0];
         var tgt = vals[1];
-        var weight = parseFloat( vals[2] );
+        var weight = Number.parseFloat( vals[2] );
 
         cy.add({ data: { source: src, target: tgt, weight: weight } });
       } );
