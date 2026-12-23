@@ -171,8 +171,8 @@ styfn.parseImpl = function( name, value, propIsBypass, propIsFlat ){
       strValue: '' + value,
       mapped: mapped,
       field: mapData[1],
-      fieldMin: parseFloat( mapData[2] ), // min & max are numeric
-      fieldMax: parseFloat( mapData[3] ),
+      fieldMin: Number.parseFloat( mapData[2] ), // min & max are numeric
+      fieldMax: Number.parseFloat( mapData[3] ),
       valueMin: valueMin.value,
       valueMax: valueMax.value,
       bypass: propIsBypass
@@ -283,16 +283,16 @@ styfn.parseImpl = function( name, value, propIsBypass, propIsFlat ){
       }
     }
 
-    value = parseFloat( value );
+    value = Number.parseFloat( value );
 
     // if not a number and enums not allowed, then the value is invalid
-    if( isNaN( value ) && type.enums === undefined ){
+    if( Number.isNaN( Number( value ) ) && type.enums === undefined ){
       return null;
     }
 
     // check if this number type also accepts special keywords in place of numbers
     // (i.e. `left`, `auto`, etc)
-    if( isNaN( value ) && type.enums !== undefined ){
+    if( Number.isNaN( Number( value ) ) && type.enums !== undefined ){
       value = passedValue;
 
       return checkEnums();
